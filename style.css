@@ -2032,7 +2032,8 @@ main.narrow{
 	height:auto;
 }
 
-#buzzsprout-player-small{
+#buzzsprout-player-small,
+#buzzsprout-large-player{
 	margin-top:1rem;
 }
 
