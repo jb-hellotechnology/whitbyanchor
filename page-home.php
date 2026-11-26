@@ -133,6 +133,7 @@ get_header();
 
 		echo '<div class="podcast-col">';
 		echo '<h2>The Whitby Cast</h2>';
+		echo '<p>Sponsored by <a href="https://www.instagram.com/claras_whitby/" target="_blank" rel="noopener">Clara\'s of Whitby</a></p>';
 		echo "<div id='buzzsprout-player-small'></div><script type='text/javascript' charset='utf-8' src='https://www.buzzsprout.com/2609710.js?container_id=buzzsprout-player-small&player=small&limit=1'></script>";
 
 		echo '<p><strong>Subscribe to our podcast</strong></p>';
