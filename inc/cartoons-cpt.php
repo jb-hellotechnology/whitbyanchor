@@ -188,12 +188,15 @@ function whitbyanchor_render_scuttler_column() {
 		<p class="scuttler__sponsor"><a href="/advertising-rates/">Sponsor our cartoons</a></p>
 
 		<?php if ( $cartoon ) : ?>
+			<?php $archive_link = get_post_type_archive_link( 'cartoon' ); ?>
 			<?php if ( has_post_thumbnail( $cartoon->ID ) ) : ?>
 				<figure class="scuttler__image">
-					<?php echo get_the_post_thumbnail( $cartoon->ID, 'large', [
-						'alt'   => esc_attr( whitbyanchor_cartoon_caption( $cartoon ) ),
-						'sizes' => '(max-width: 760px) 100vw, 50vw',
-					] ); ?>
+					<a href="<?php echo esc_url( $archive_link ); ?>">
+						<?php echo get_the_post_thumbnail( $cartoon->ID, 'large', [
+							'alt'   => esc_attr( whitbyanchor_cartoon_caption( $cartoon ) ),
+							'sizes' => '(max-width: 760px) 100vw, 50vw',
+						] ); ?>
+					</a>
 				</figure>
 			<?php endif; ?>
 

@@ -11,7 +11,7 @@
 get_header();
 ?>
 
-<main id="primary" class="site-main narrow scuttler-archive">
+<main id="primary" class="site-main scuttler-archive">
 
 	<header class="scuttler-archive__header">
 		<h1>Scuttler</h1>

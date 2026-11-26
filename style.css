@@ -2962,6 +2962,10 @@ form.village-filter.village-filter--auto button{
 	margin:1rem 0 0;
 }
 
+.scuttler__image a{
+	display:block;
+}
+
 .scuttler__image img{
 	display:block;
 	width:100%;
