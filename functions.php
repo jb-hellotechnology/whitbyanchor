@@ -28,6 +28,7 @@ require_once get_template_directory() . '/inc/brevo-smtp.php';
 require_once get_template_directory() . '/inc/advertising-rates.php';
 require_once get_template_directory() . '/inc/subscribe-page.php';
 require_once get_template_directory() . '/inc/village-filter.php';
+require_once get_template_directory() . '/inc/cartoons-cpt.php';
 
 /**
  * Sets up theme defaults and registers support for various WordPress features.
