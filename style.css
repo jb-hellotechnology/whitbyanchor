@@ -2970,6 +2970,8 @@ form.village-filter.village-filter--auto button{
 	display:block;
 	width:100%;
 	height:auto;
+	aspect-ratio:auto;
+	object-fit:contain;
 }
 
 /* The blue caption box: centred white heading text, heading font. */
@@ -3016,6 +3018,8 @@ form.village-filter.village-filter--auto button{
 	display:block;
 	width:100%;
 	height:auto;
+	aspect-ratio:auto;
+	object-fit:contain;
 }
 
 .scuttler-archive__grid .cartoon .scuttler__caption{
