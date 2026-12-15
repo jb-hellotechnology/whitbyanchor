@@ -3196,13 +3196,6 @@ form.village-filter.village-filter--auto button{
 	z-index:900;
 	margin-top:2rem;
 	background:var(--color-primary);
-	/* The label sits above the advert's image and text, so the advert column is
-	   a label taller than the button column and the two would centre on
-	   different lines — the button riding half a label high. The label's own box
-	   and the button's top padding both use this, which puts the button back on
-	   the centre line of the image and text. Keep it equal to the label's
-	   line-height plus its padding below, set further down. */
-	--wa-sticky-label-space:1.55rem;
 }
 
 .wa-sticky-ad__inner{
@@ -3212,11 +3205,14 @@ form.village-filter.village-filter--auto button{
 	/* Matches main exactly, so the bar's columns line up with the page's. */
 	max-width:1440px;
 	margin:0 auto;
-	padding:0.75rem 2rem;
+	/* No padding top or bottom: the image fills the bar's full height, so the
+	   breathing room belongs to the copy and the button instead. */
+	padding:0 2rem;
 	display:grid;
 	grid-template-columns:repeat(3, 1fr);
 	column-gap:1.5rem;
-	align-items:center;
+	/* Stretch, not centre, so the advert cell is as tall as the bar. */
+	align-items:stretch;
 }
 
 /* Image and text take the two left-hand columns, the button the third. */
@@ -3228,19 +3224,28 @@ form.village-filter.village-filter--auto button{
 .wa-sticky-ad__cta{
 	grid-column:3;
 	display:flex;
+	/* The cell stretches now, so the button centres itself in it. */
+	align-items:center;
 	justify-content:center;
-	/* Balances the label above the advert — see --wa-sticky-label-space. */
-	padding-top:var(--wa-sticky-label-space);
 }
 
 /* The bar supplies its own frame, so strip the advert's card styling back.
-   A column, so the label sits above the image and text rather than beside them;
-   static so that on narrow screens the label can anchor to the bar instead. */
+
+   Two columns: the image fills the left one top to bottom, the copy sits top
+   right with the "Advertisement" marker directly under it. The image and text
+   live inside the link while the marker is a sibling of it, so display:contents
+   lifts the link's children up to share this grid with the marker. The link
+   still wraps them, so the clickable area is unchanged. */
 .wa-sticky-ad .npa-advert{
 	position:static;
-	display:flex;
-	flex-direction:column;
-	align-items:flex-start;
+	height:100%;
+	display:grid;
+	grid-template-columns:160px 1fr;
+	/* Copy takes what it needs, the marker sits under it, the image stretches
+	   to whatever the two come to. */
+	grid-template-rows:1fr auto;
+	/* Keeps the image a sensible shape when the copy is short. */
+	min-height:90px;
 	margin:0;
 	border:none;
 	border-radius:0;
@@ -3250,28 +3255,32 @@ form.village-filter.village-filter--auto button{
 }
 
 .wa-sticky-ad .npa-advert__link{
-	display:flex;
-	align-items:center;
-	gap:1.25rem;
-	width:100%;
-	min-width:0;
+	display:contents;
 }
 
 .wa-sticky-ad .npa-advert__image{
-	flex:0 0 auto;
+	grid-column:1;
+	grid-row:1 / 3;
 }
 
+/* Flush to the bar's top and bottom with no rounding, so the image reads as a
+   block of the bar rather than a picture sitting on it. */
 .wa-sticky-ad .npa-advert__image img{
-	width:160px;
-	height:90px;
+	width:100%;
+	height:100%;
 	aspect-ratio:auto;
-	border-radius:3px;
+	border-radius:0;
+	object-fit:cover;
 }
 
 .wa-sticky-ad .npa-advert__text{
-	/* min-width:0 lets the flex item shrink so the clamp can bite. */
+	grid-column:2;
+	grid-row:1;
+	/* min-width:0 lets the grid item shrink so the clamp can bite. */
 	min-width:0;
-	padding:0;
+	/* The inner container gives no vertical padding now, so the copy carries
+	   its own, plus the gap from the image. */
+	padding:0.85rem 0 0 1.25rem;
 	max-width:none;
 	color:var(--color-light);
 	/* Caps the bar's height whatever length of copy the advert carries. */
@@ -3285,15 +3294,13 @@ form.village-filter.village-filter--auto button{
 	margin:0;
 }
 
-/* Above the image, aligned to its left edge. order:-1 because the markup puts
-   the label after the link. */
+/* Under the copy, sharing its left edge. */
 .wa-sticky-ad .npa-advert__label{
 	position:static;
-	order:-1;
-	/* 1.2rem + 0.35rem = --wa-sticky-label-space. In rem, not em, so the box is
-	   the same height the button's padding assumes at every font size. */
+	grid-column:2;
+	grid-row:2;
 	line-height:1.2rem;
-	padding:0 0 0.35rem;
+	padding:0.25rem 0 0.85rem 1.25rem;
 	background:none;
 	border:none;
 	text-align:left;
@@ -3344,6 +3351,9 @@ form.village-filter.village-filter--auto button{
 	.wa-sticky-ad .npa-advert{
 		max-width:1440px;
 		height:64px;
+		/* Clears the desktop min-height, which would otherwise beat the 64px
+		   above and leave the image short of the strip's edges. */
+		min-height:0;
 		margin:0 auto;
 		font-size:0.75em;
 	}
@@ -3361,6 +3371,7 @@ form.village-filter.village-filter--auto button{
 		border-radius:0;
 	}
 	.wa-sticky-ad .npa-advert__text{
+		padding:0;
 		-webkit-line-clamp:2;
 	}
 	/* Back to a corner overlay here, so the strip keeps its 64px height. */
