@@ -27,6 +27,7 @@ require_once get_template_directory() . '/inc/print-orders.php';
 require_once get_template_directory() . '/inc/brevo-smtp.php';
 require_once get_template_directory() . '/inc/advertising-rates.php';
 require_once get_template_directory() . '/inc/subscribe-page.php';
+require_once get_template_directory() . '/inc/sticky-footer-advert.php';
 require_once get_template_directory() . '/inc/village-filter.php';
 require_once get_template_directory() . '/inc/cartoons-cpt.php';
 

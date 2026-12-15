@@ -11,6 +11,12 @@
 
 ?>
 	<img src="<?php echo get_stylesheet_directory_uri(); ?>/icons/apple-icon-180x180.png" alt="Whitby Anchor" class="footer_icon" />
+	<?php
+	if ( function_exists( 'whitbyanchor_render_sticky_footer_advert' ) ) {
+		whitbyanchor_render_sticky_footer_advert();
+	}
+	?>
+	</div><!-- .site-canvas -->
 	<footer id="colophon" class="site-footer">
 		<div class="menus">
 			<div>

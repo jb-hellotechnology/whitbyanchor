@@ -133,3 +133,12 @@
 		
 		<button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false"><span>Close</span>&times;</button>
 	</nav><!-- #site-navigation -->
+
+	<?php
+	/*
+	 * Everything from here to just above the footer. The sticky footer advert is
+	 * the last child of this wrapper, and a sticky element releases at the end of
+	 * its parent — which is how the bar steps out of the way of the footer.
+	 */
+	?>
+	<div class="site-canvas">
