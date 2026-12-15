@@ -2098,8 +2098,64 @@ main.narrow{
 	margin:1rem 0;
 }
 
+/* ---------------------------------------------------------------------------
+   Category pagination
+
+   paginate_links() emits .page-numbers links, .current for the page you are on
+   and .dots for the elided gap. None of it carried any styling, so it is given
+   the theme's button treatment at a smaller size. The nav sits inside the
+   article column of the .has-events grid, never as a grid child of its own.
+   --------------------------------------------------------------------------- */
+
 nav.category-pagination{
-	max-width:380px;
+	display:flex;
+	flex-wrap:wrap;
+	align-items:center;
+	gap:0.4rem;
+	margin:2.5rem 0 1rem;
+	font-family:'Inter', sans-serif;
+}
+
+nav.category-pagination .page-numbers{
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	min-width:2.25rem;
+	padding:0.5rem 0.65rem;
+	border:1px solid #d8d8d8;
+	border-radius:3px;
+	background:#fff;
+	color:var(--color-primary);
+	font-size:0.85rem;
+	line-height:1;
+	text-decoration:none;
+}
+
+nav.category-pagination a.page-numbers:hover,
+nav.category-pagination a.page-numbers:focus-visible{
+	background:var(--color-secondary);
+	border-color:var(--color-secondary);
+	color:#fff;
+}
+
+nav.category-pagination .page-numbers.current{
+	background:var(--color-primary);
+	border-color:var(--color-primary);
+	color:var(--color-light);
+}
+
+/* The gap marker is not a control, so it loses the chip. */
+nav.category-pagination .page-numbers.dots{
+	min-width:auto;
+	padding-inline:0.2rem;
+	background:none;
+	border-color:transparent;
+}
+
+/* Prev and next carry words rather than a digit, so they need more room. */
+nav.category-pagination .page-numbers.prev,
+nav.category-pagination .page-numbers.next{
+	padding-inline:0.9rem;
 }
 /* --- Photo print ordering ------------------------------------------ */
 
