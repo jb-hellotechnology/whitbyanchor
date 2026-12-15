@@ -78,8 +78,7 @@ get_header();
 				wp_reset_postdata();
 			}
 			
-			echo '</div>';
-			echo '</div>';
+			echo '</div>'; // .cards-grid
 
 			$pagination = paginate_links( [
 				'base'      => str_replace( PHP_INT_MAX, '%#%', esc_url( get_pagenum_link( PHP_INT_MAX ) ) ),
@@ -95,6 +94,8 @@ get_header();
 				echo $pagination;
 				echo '</nav>';
 			}
+
+			echo '</div>'; // .articles column one
 
 		if ($show_column) {
 
