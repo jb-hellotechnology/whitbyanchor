@@ -81,6 +81,7 @@ get_header();
 		if (!empty($all_posts)) {
 		
 			$i = 0;
+			$advert_done = false;
 			foreach ($all_posts as $post) {
 				setup_postdata($post);
 		
@@ -118,6 +119,18 @@ get_header();
 				echo '<a class="article-link" href="' . get_the_permalink() . '"><span>Read: '.get_the_title().'</a>';
 				echo '</article>';
 				$i++;
+
+				// After the lead article and the first row of three, so the advert
+				// breaks the grid rather than trailing the whole section. The 'grid'
+				// modifier makes it span all three columns. Should the page ever run
+				// short of four articles, it goes after the last one rather than
+				// disappearing along with the row it was waiting for.
+				if (!$advert_done && ($i === 4 || $i === count($all_posts))) {
+					echo '<div class="ad-wide grid">';
+					echo do_shortcode('[newspaper_advert placement="category_top" category_id="31"]');
+					echo '</div>';
+					$advert_done = true;
+				}
 			}
 		
 			wp_reset_postdata();
@@ -125,10 +138,6 @@ get_header();
 		echo '</div>';
 		echo '</section>';
 		
-		echo '<div class="ad-wide">';
-		echo do_shortcode('[newspaper_advert placement="category_top" category_id="31"]');
-		echo '</div>';
-
 		echo '<div class="home-podcast-row">';
 
 		echo '<div class="podcast-col">';

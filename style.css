@@ -1396,6 +1396,18 @@ article .npg-gallery__images figcaption{
 	grid-column: 1 / 4;
 }
 
+/* The lead article's span is what gives .cards-grid its third column, so the
+   advert has to follow that span at every breakpoint: 1 / 3 below 1000px and a
+   single column below 768px, matching section.articles.home article:first-of-type.
+   Spanning wider than the hero invents a column auto-fill never made and pushes
+   the grid past its container. Declared after the rule above, not inside the
+   1000px block further up the file, so source order lets it win. */
+@media screen and (max-width:1000px){
+	.ad-wide.grid{
+		grid-column: 1 / 3;
+	}
+}
+
 .ad-wide .npa-advert__image img {
 	width:320px;
 }
@@ -1957,6 +1969,14 @@ a.button.more-events{
 		margin-bottom:4rem;
 	}
 	.ad-wide.grid{
+		grid-column: 1;
+	}
+	/* The grid is a single column from here down, but the lead article keeps
+	   the 1 / 3 span it is given at 1000px until the 700px breakpoint. Between
+	   701px and 768px that span invents a second, implicit column and the rows
+	   below it pair up unevenly. Pull the span back in line with the grid. */
+	section.articles.home .cards-grid article:first-of-type,
+	section.articles.features .cards-grid article:first-of-type{
 		grid-column: 1;
 	}
 }
