@@ -26,7 +26,15 @@ get_header();
 			whitbyanchor_render_village_filter($village_group ? $village_group['key'] : null);
 		}
 
-		echo '<section class="articles news'; if ($show_events) { echo ' has-events';} echo '">';
+		// The side column carries the adverts as well as the events, so render them
+		// up front: a category with no events of its own may still have adverts. The
+		// village filter widens the targeting via the npa_advert_category_ids filter.
+		$advert_category_id = $category ? $category->term_id : null;
+		$advert_top         = do_shortcode('[newspaper_advert placement="category_top" category_id="' . $advert_category_id . '"]');
+		$advert_bottom      = do_shortcode('[newspaper_advert placement="category_bottom" category_id="' . $advert_category_id . '"]');
+		$show_column        = $show_events || $advert_top || $advert_bottom;
+
+		echo '<section class="articles news'; if ($show_column) { echo ' has-events';} echo '">';
 		echo '<div>';
 		echo '<div class="cards-grid">';
 
@@ -88,6 +96,11 @@ get_header();
 				echo '</nav>';
 			}
 
+		if ($show_column) {
+
+			echo '<section class="events category-column">';
+			echo $advert_top;
+
 			if ($show_events) {
 				if($slug=='wellbeing'){
 					$events = get_events([
@@ -109,10 +122,6 @@ get_header();
 					]);	
 				}
 				
-				echo '<section class="events category-column">';
-				
-				$category_id = $category ? $category->term_id : null;
-				echo do_shortcode('[newspaper_advert placement="category_top" category_id="' . $category_id . '"]');
 				
 				$pinned_post = whitbyanchor_get_pinned_category_post($category->term_id);
 				if ($pinned_post) {
@@ -187,14 +196,15 @@ get_header();
 				<?php endif; ?>
 				<?php echo '<p><a class="button more-events" href="/whats-on">More Events</a></p>';?>
 				<br />
-				<?php echo do_shortcode('[newspaper_advert placement="category_bottom" category_id="' . $category_id . '"]'); ?>
-				<?php echo '</section>'; // .events 
-
+			<?php
 			} // end if ($show_events)
 
-		if ($show_events) {
-			echo '</section>'; // .articles.villages
-		}
+			echo $advert_bottom;
+			echo '</section>'; // .events
+
+		} // end if ($show_column)
+
+		echo '</section>'; // .articles
 		
 
 		?>

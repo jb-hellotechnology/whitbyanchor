@@ -211,3 +211,34 @@ function whitbyanchor_render_village_filter( ?string $selected = null ): void {
 	</script>
 	<?php
 }
+
+/**
+ * Widen advert targeting to the villages in the selected area.
+ *
+ * Adverts are targeted at the individual village categories, which are the
+ * children of Villages. On /category/villages/sandsend/ the queried term is
+ * Sandsend, so a Sandsend advert matches on its own. On the filtered URL
+ * /category/villages/?village=sandsend the queried term is Villages, so
+ * without this the same advert would be filtered out. Adding the group's term
+ * ids alongside the queried one means an advert for any village in the area
+ * runs, and one targeted at Villages itself keeps running too.
+ *
+ * @param int[] $category_ids Categories an advert may be targeted at.
+ * @return int[]
+ */
+function whitbyanchor_village_advert_category_ids( $category_ids ): array {
+	$category_ids = (array) $category_ids;
+
+	if ( ! is_category( WHITBYANCHOR_VILLAGE_PARENT_SLUG ) ) {
+		return $category_ids;
+	}
+
+	$group = whitbyanchor_current_village_group();
+
+	if ( ! $group ) {
+		return $category_ids;
+	}
+
+	return array_merge( $category_ids, $group['term_ids'] );
+}
+add_filter( 'npa_advert_category_ids', 'whitbyanchor_village_advert_category_ids' );
